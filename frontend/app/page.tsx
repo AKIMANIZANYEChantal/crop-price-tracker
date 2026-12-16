@@ -46,7 +46,7 @@ export default function Home() {
     if (!marketId) return;
 
     const response = await fetch(
-      `http://127.0.0.1:8000/api/prices/history/?market=${marketId}`
+      `https://crop-price-tracker.onrender.com/api/prices/history/?market=${marketId}`
     );
 
     if (!response.ok) {

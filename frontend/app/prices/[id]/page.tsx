@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
 type PriceRecord = {
@@ -18,7 +18,7 @@ type Market = {
   district: string;
 };
 
-export default function PriceDetailPage() {
+function PriceDetailContent() {
   const params = useParams();
   const id = params.id as string;
 
@@ -59,9 +59,7 @@ export default function PriceDetailPage() {
       }
     }
 
-    if (id) {
-      loadDetails();
-    }
+    if (id) loadDetails();
   }, [id]);
 
   return (
@@ -70,7 +68,6 @@ export default function PriceDetailPage() {
         <h1 className="mb-6 text-2xl font-bold">Price Details</h1>
 
         {loading && <p>Loading price details...</p>}
-
         {error && <p className="text-red-600">{error}</p>}
 
         {!loading && !error && record && (
@@ -85,9 +82,7 @@ export default function PriceDetailPage() {
               <p className="text-lg font-semibold">
                 {market ? market.name : "Unknown market"}
               </p>
-              <p className="text-slate-500">
-                {market?.district ?? ""}
-              </p>
+              <p className="text-slate-500">{market?.district ?? ""}</p>
             </div>
 
             <div>
@@ -116,5 +111,13 @@ export default function PriceDetailPage() {
         </a>
       </div>
     </main>
+  );
+}
+
+export default function PriceDetailPage() {
+  return (
+    <Suspense fallback={<p className="p-6">Loading price page...</p>}>
+      <PriceDetailContent />
+    </Suspense>
   );
 }

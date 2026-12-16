@@ -12,6 +12,8 @@ import {
   YAxis,
 } from "recharts";
 
+const API_URL = "https://crop-price-tracker.onrender.com";
+
 type Market = {
   id: number;
   name: string;
@@ -46,7 +48,7 @@ export default function Home() {
     if (!marketId) return;
 
     const response = await fetch(
-      `https://crop-price-tracker.onrender.com/api/prices/history/?market=${marketId}`
+      `${API_URL}/api/prices/history/?market=${marketId}`
     );
 
     if (!response.ok) {
@@ -60,9 +62,7 @@ export default function Home() {
   useEffect(() => {
     async function loadMarkets() {
       try {
-        const response = await fetch(
-          "http://127.0.0.1:8000/api/markets/"
-        );
+        const response = await fetch(`${API_URL}/api/markets/`);
 
         if (!response.ok) {
           throw new Error("Failed to load markets.");
@@ -76,6 +76,7 @@ export default function Home() {
         }
       } catch {
         setError("Could not load markets. Please try again.");
+      } finally {
         setLoading(false);
       }
     }
@@ -108,7 +109,7 @@ export default function Home() {
     if (crops.length > 0 && !crops.includes(selectedCrop)) {
       setSelectedCrop(crops[0]);
     }
-  }, [prices, selectedCrop, crops]);
+  }, [prices, selectedCrop]);
 
   const chartData = prices
     .filter((item) => item.crop === selectedCrop)
@@ -131,21 +132,18 @@ export default function Home() {
     setSaving(true);
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/prices/",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            crop: crop.trim(),
-            market: Number(selectedMarket),
-            price: newPrice,
-            price_date: priceDate,
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/prices/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          crop: crop.trim(),
+          market: Number(selectedMarket),
+          price: newPrice,
+          price_date: priceDate,
+        }),
+      });
 
       const data = await response.json();
 

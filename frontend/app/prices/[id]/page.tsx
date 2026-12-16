@@ -4,6 +4,8 @@
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 
+const API_URL = "https://crop-price-tracker.onrender.com";
+
 type PriceRecord = {
   id: number;
   crop: string;
@@ -31,8 +33,8 @@ function PriceDetailContent() {
     async function loadDetails() {
       try {
         const [priceResponse, marketsResponse] = await Promise.all([
-          fetch(`http://127.0.0.1:8000/api/prices/${id}/`),
-          fetch("http://127.0.0.1:8000/api/markets/"),
+          fetch(`${API_URL}/api/prices/${id}/`),
+          fetch(`${API_URL}/api/markets/`),
         ]);
 
         if (priceResponse.status === 404) {

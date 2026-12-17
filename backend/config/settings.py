@@ -97,4 +97,5 @@ MAILERS = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "https://crop-price-tracker-nav9dam11-akimanizanyechantal.vercel.app",
+    "https://crop-price-tracker-h3rfh1umd-akimanizanyechantal.vercel.app",
 ]

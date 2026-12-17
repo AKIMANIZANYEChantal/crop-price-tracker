@@ -1,7 +1,7 @@
-
+import { Suspense } from "react";
 import PriceDetailClient from "./PriceDetailClient";
 
-export default async function PriceDetailPage({
+async function PriceDetailContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -9,4 +9,16 @@ export default async function PriceDetailPage({
   const { id } = await params;
 
   return <PriceDetailClient id={id} />;
+}
+
+export default function PriceDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense fallback={<p className="p-6">Loading price details...</p>}>
+      <PriceDetailContent params={params} />
+    </Suspense>
+  );
 }
